@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result Viewer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #003366;
+    }
+    .form-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    img {
+      margin-top: 20px;
+      max-width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Result Image Viewer</h1>
+
+  <div class="form-box">
+    <select id="exam">
+      <option value="">Select Exam</option>
+      <option>HSC</option>
+      <option>SSC</option>
+      <option>Diploma_In_Engineering</option>
+    </select>
+
+    <select id="curriculum">
+      <option value="">Select Curriculum</option>
+      <option>2023</option>
+      <option>2024</option>
+      <option>2025</option>
+    </select>
+
+    <select id="regulation">
+      <option value="">Select Regulation</option>
+      <option>2020</option>
+      <option>2022</option>
+      <option>2024</option>
+    </select>
+
+    <input type="text" id="roll" placeholder="Enter Roll Number">
+
+    <button onclick="showImage()">Show Image</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function showImage() {
+      const exam = document.getElementById("exam").value.trim();
+      const curriculum = document.getElementById("curriculum").value.trim();
+      const regulation = document.getElementById("regulation").value.trim();
+      const roll = document.getElementById("roll").value.trim();
+
+      if (!exam || !curriculum || !regulation || !roll) {
+        alert("সব ঘর পূরণ করুন!");
+        return;
+      }
+
+      const filename = `${exam}_${curriculum}_${regulation}_${roll}`;
+      const imageExtensions = ["jpg", "jpeg", "png", "webp"];
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = "<p>লোড হচ্ছে...</p>";
+
+      let found = false;
+      for (let ext of imageExtensions) {
+        const imgPath = `images/${filename}.${ext}`;
+        const img = new Image();
+        img.src = imgPath;
+        img.onload = function() {
+          resultDiv.innerHTML = `<img src="${imgPath}" alt="Result Image">`;
+          found = true;
+        };
+        img.onerror = function() {
+          if (!found) {
+            resultDiv.innerHTML = `<p style='color:red;'>পাওয়া যায়নি!</p>`;
+          }
+        };
+      }
+    }
+  </script>
+</body>
+</html>
